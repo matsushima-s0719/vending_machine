@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -14,6 +13,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // \App\Models\User::factory(10)->create();
+        // ここで各シーダーを呼び出します（後で使います）
+        $this->call([
+            CompaniesTableSeeder::class,
+            ProductsTableSeeder::class,
+            SalesTableSeeder::class,
+        ]);
     }
 }
