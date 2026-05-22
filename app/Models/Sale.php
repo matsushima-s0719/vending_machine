@@ -9,8 +9,9 @@ class Sale extends Model
 {
     use HasFactory;
 
-    // 保存を許可する項目
-    protected $fillable = [
-        'product_id',
-    ];
+    // 規約2に従い、DB操作をModelに記載
+    // functionの開きカッコ { は改行せず、前にスペースを記述
+    public function getAllProducts() {
+        return $this->all();
+    }
 }

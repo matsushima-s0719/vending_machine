@@ -1,0 +1,37 @@
+.vending_title-id {
+    color: #ff6347; /* トマト色 */
+    font-size: 32px;
+    border-bottom: 3px solid #ff6347; /* 下線を引いてみる */
+}
+
+/* 必須マーク（＊）を赤文字にする設定 */
+.required_mark {
+    color: #ff0000; /* 綺麗な赤色 */
+    font-weight: bold; /* 少し太字にして目立たせる */
+}
+
+/* 詳細画面のテーブル用のデザイン */
+.detail_table {
+    border-collapse: collapse;
+    width: 50%;
+    text-align: left;
+}
+
+.detail_table-header {
+    padding: 10px;
+    width: 30%;
+}
+
+.detail_table-data {
+    padding: 10px;
+}
+
+.detail_table-img {
+    max-width: 200px;
+    max-height: 200px;
+}
+/* 一覧画面のテーブルの中の画像を、ちょうどいいサイズ（100px）に縮める設定 */
+table img {
+    max-width: 100px;
+    max-height: 100px;
+}
