@@ -1,8 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
 
@@ -10,11 +8,6 @@ use App\Http\Controllers\ProductController;
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
 */
 
 // 初期画面
@@ -22,20 +15,19 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Laravel標準の認証機能・ホーム画面
-Auth::routes();
-Route::get('/home', [HomeController::class, 'index'])->name('home');
-
 // ==========================================
-// 認証機能（独自追加分）
+// 認証機能（手作りのドアに一本化してスッキリ！✨）
 // ==========================================
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 
+// ✨ ヘッダーの「Logout」ボタンを押した時に、松島さんのコントローラーに走るように設定！
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
 // ==========================================
-// 自動販売機・商品管理システム（🔒 ログイン認証付きグループに修正）
+// 自動販売機・商品管理システム（🔒 ログイン認証付きグループ）
 // ==========================================
 Route::middleware(['auth'])->group(function () {
 
@@ -54,6 +46,6 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/product_update/{id}', [ProductController::class, 'update'])->name('product.update');
 
     // 削除
-    Route::post('/product_destroy/{id}', [ProductController::class, 'destroy'])->name('product.destroy');
+    Route::delete('/product_destroy/{id}', [ProductController::class, 'destroy'])->name('product.destroy');
 
 });

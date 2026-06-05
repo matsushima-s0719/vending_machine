@@ -1,15 +1,24 @@
-<!DOCTYPE html>
-<html lang="ja">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <title>商品新規登録画面</title>
-    <link rel="stylesheet" href="{{ asset('css/vending_machine.css') }}">
-</head>
-
-<body>
+@section('content')
 
     <h1>商品新規登録</h1>
+
+    @if ($errors->any())
+        <div style="color: red; margin-bottom: 20px;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    @if (session('success'))
+        <div style="color: green; font-weight: bold; margin-bottom: 20px;">
+            {{ session('success') }}
+        </div>
+    @endif
 
     <form action="{{ route('product.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
@@ -61,6 +70,4 @@
         </a>
     </form>
 
-</body>
-
-</html>
+@endsection

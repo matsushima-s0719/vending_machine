@@ -11,23 +11,44 @@ class Product extends Model
     use HasFactory;
 
     /**
-     * 商品一覧を取得（検索キーワードがあれば絞り込み）
+     * 商品一覧を取得する（検索条件付き・空文字安全版）
      */
-    public function getList($keyword_name = null, $keyword_company = null) {
+    public function getList($keyword_name = null, $keyword_company = null, $min_price = null, $max_price = null, $min_stock = null, $max_stock = null) {
         $query = DB::table('products')
             ->join('companies', 'products.company_id', '=', 'companies.id')
             ->select('products.*', 'companies.company_name as company_name');
 
-        if ($keyword_name !== null) {
-            // ⭕️ products.name から products.product_name に修正しました！
+        // ① 商品名（空文字でなければ条件追加）
+        if ($keyword_name !== null && $keyword_name !== '') {
             $query->where('products.product_name', 'LIKE', "%{$keyword_name}%");
         }
 
-        if ($keyword_company !== null) {
+        // ② メーカー名
+        if ($keyword_company !== null && $keyword_company !== '') {
             $query->where('products.company_id', $keyword_company);
         }
 
-        return $query->orderBy('products.id', 'asc')->get();
+        // ✨ ③ 価格の下限（空文字対策入り！）
+        if ($min_price !== null && $min_price !== '') {
+            $query->where('products.price', '>=', $min_price);
+        }
+
+        // ✨ ④ 価格の上限（空文字対策入り！）
+        if ($max_price !== null && $max_price !== '') {
+            $query->where('products.price', '<=', $max_price);
+        }
+
+        // ✨ ⑤ 在庫数の下限（空文字対策入り！）
+        if ($min_stock !== null && $min_stock !== '') {
+            $query->where('products.stock', '>=', $min_stock);
+        }
+
+        // ✨ ⑥ 在庫数の上限（空文字対策入り！）
+        if ($max_stock !== null && $max_stock !== '') {
+            $query->where('products.stock', '<=', $max_stock);
+        }
+
+        return $query->orderBy('products.id', 'desc')->get();
     }
 
     /**

@@ -3,6 +3,9 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+// ✨ 新設：これから作る「SalesController」を読み込む！
+use App\Http\Controllers\SalesController;
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -17,3 +20,9 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+// ==========================================
+// 🥤 自動販売機：購入処理API
+// ==========================================
+// 外部（自動販売機）からPOST送信でリクエストが来たら、SalesControllerのpurchaseメソッドを動かす
+Route::post('/purchase', [SalesController::class, 'purchase']);

@@ -1,13 +1,6 @@
-<!DOCTYPE html>
-<html lang="ja">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <title>商品情報詳細画面</title>
-    <link rel="stylesheet" href="{{ asset('css/vending_machine.css') }}">
-</head>
-
-<body>
+@section('content')
 
     <h1>商品情報詳細</h1>
 
@@ -56,6 +49,4 @@
         <button type="button">戻る</button>
     </a>
 
-</body>
-
-</html>
+@endsection

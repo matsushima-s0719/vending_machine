@@ -55,4 +55,16 @@ class AuthController extends Controller
             'email' => 'メールアドレスまたはパスワードが間違っています。',
         ]);
     }
+
+    /**
+     * ✨ 新しく追加：ログアウト処理
+     */
+    public function logout(Request $request) {
+        Auth::logout(); // 🌟 ログイン状態を解除！
+
+        $request->session()->invalidate(); // セッションを壊す（安全のため）
+        $request->session()->regenerateToken(); // CSRFトークンを新しく作り直す（安全のため）
+
+        return redirect('/login'); // ログアウトしたらログイン画面へ強制送還！
+    }
 }
